@@ -101,7 +101,7 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
 .store-button small { display: block; color: #50321b; font-size: .76rem; }
 .store-button strong { font-size: 1rem; white-space: nowrap; }
 .store-arrow { color: #603817; font-size: 1.15rem; }
-.try-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .4rem; color: var(--copper); font-weight: 700; text-underline-offset: .25em; }
+.try-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-bottom: .2rem; color: var(--copper); font-weight: 700; text-underline-offset: .25em; }
 
 .hero-previews { grid-area: art; min-width: 0; align-self: center; }
 .hero-art {
@@ -297,7 +297,7 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
     padding-block: 1.05rem .15rem;
   }
   .hero-copy { text-align: center; }
-  .hero .try-link { margin-top: 1.2rem; }
+  .sakhi-section .try-link { margin-top: .8rem; }
   .sakhi-section { padding-top: .2rem; }
   h1, html[lang="en"] h1 { font-size: clamp(1.7rem, 7.5vw, 3rem); }
   .hero-note { margin-top: .3rem; }
@@ -310,7 +310,7 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
   .closing .store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .store-button { min-width: 0; gap: .35rem; }
   .sakhi-card { grid-template-columns: minmax(0, 1fr); }
-  .sakhi-water { min-height: 8rem; }
+  .sakhi-water { min-height: 6rem; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(88px, 33%); }
   .feature-picture { align-self: end; margin: 0; height: 9rem; }

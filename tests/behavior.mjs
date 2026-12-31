@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 // Executes the real quiz code with isolated DOM and storage doubles.
-function fixture() {
+function fixture(device = { userAgent: 'Desktop' }) {
   const nodes = new Map();
   const events = [];
   class Element {
@@ -19,14 +19,31 @@ function fixture() {
   }
   function node(selector) { if (!nodes.has(selector)) nodes.set(selector, new Element()); return nodes.get(selector); }
   const options = Array.from({ length: 3 }, (_, i) => { const e = new Element(); e.dataset.option = String(i); return e; });
+  const stores = ['ios', 'android'].map(store => {
+    const states = new Set();
+    return {
+      store,
+      states,
+      classList: { add: name => states.add(name) },
+      querySelector: part => node(`${store}:${part}`)
+    };
+  });
+  const storeGroup = {
+    classList: { add: name => { storeGroup.layout = name; } },
+    querySelector: selector => stores.find(({ store }) => selector.startsWith(':not') || selector.includes(':not')
+      ? !selector.includes(`"${store}"`)
+      : selector.includes(`"${store}"`)),
+    prepend: link => { storeGroup.primary = link.store; }
+  };
   const context = {
-    document: { querySelector: node, querySelectorAll: () => [], addEventListener() {}, documentElement: new Element() },
+    document: { querySelector: node, querySelectorAll: selector => selector === '.store-actions' ? [storeGroup] : [], addEventListener() {}, documentElement: new Element() },
     window: { SIKHI_KHOJ_ANALYTICS: { event: (...args) => events.push(args) } },
+    navigator: device,
     localStorage: { getItem: () => 'en', setItem() {} }
   };
   const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   runInNewContext(source, context);
-  return { node, options, events, run: code => runInNewContext(code, context) };
+  return { node, options, events, stores, storeGroup, run: code => runInNewContext(code, context) };
 }
 const f = fixture();
 const answer = index => f.run(`chooseAnswer({currentTarget: {dataset: {option: '${index}'}}})`);
@@ -54,3 +71,18 @@ assert.match(f.node('#quiz-card').innerHTML, /5\/5/);
 assert.equal(f.events.filter(([name]) => name === 'web_quiz_completed').length, 2);
 
 console.log('Quiz state and bilingual regression checks passed.');
+
+assert.equal(f.run("preferredStore({userAgent: 'Mozilla/5.0 (iPhone)'})"), 'ios');
+assert.equal(f.run("preferredStore({userAgent: 'Mozilla/5.0 (Linux; Android 16)'})"), 'android');
+assert.equal(f.run("preferredStore({userAgent: 'Mozilla/5.0', userAgentData: {platform: 'Android'}})"), 'android');
+assert.equal(f.run("preferredStore({userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 5})"), 'ios');
+assert.equal(f.run("preferredStore({userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 0})"), null);
+assert.equal(f.storeGroup.primary, undefined, 'desktop retains both original store links');
+for (const [userAgent, store] of [['iPhone', 'ios'], ['Android 16', 'android']]) {
+  const phone = fixture({ userAgent });
+  assert.equal(phone.storeGroup.primary, store);
+  assert.equal(phone.storeGroup.layout, 'has-preferred-store');
+  assert.equal(phone.node(`${store}:small`).textContent, 'Get it on');
+  assert.ok(phone.stores.find(link => link.store !== store).states.has('store-alternate'));
+}
+console.log('Device store selection checks passed.');

@@ -48,6 +48,27 @@ const QUIZ = Object.freeze([
   }
 ]);
 
+function preferredStore(device) {
+  if (device.userAgentData?.platform === 'Android' || /Android/i.test(device.userAgent)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(device.userAgent) || (device.platform === 'MacIntel' && device.maxTouchPoints > 1)) return 'ios';
+  return null;
+}
+
+function prioritizeStore(device) {
+  const store = preferredStore(device);
+  if (!store) return;
+
+  document.querySelectorAll('.store-actions').forEach(group => {
+    const primary = group.querySelector(`[data-store="${store}"]`);
+    const secondary = group.querySelector(`[data-store]:not([data-store="${store}"])`);
+    primary.querySelector('small').textContent = 'Get it on';
+    if (store === 'ios') primary.querySelector('strong').textContent = 'the App Store';
+    secondary.classList.add('store-alternate');
+    group.prepend(primary);
+    group.classList.add('has-preferred-store');
+  });
+}
+
 const LANGUAGE_KEY = 'sikhi-khoj-language';
 const languageChoices = document.querySelectorAll('[data-language-choice]');
 const analytics = window.SIKHI_KHOJ_ANALYTICS || { event() {} };
@@ -220,3 +241,4 @@ function resetQuiz() {
 resetButton.addEventListener('click', resetQuiz);
 document.querySelector('#year').textContent = new Date().getFullYear();
 applyLanguage(savedLanguage() || 'pa', false);
+prioritizeStore(navigator);

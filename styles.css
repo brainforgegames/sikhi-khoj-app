@@ -282,3 +282,24 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.store-actions.has-preferred-store {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .25rem;
+}
+.closing .store-actions.has-preferred-store { width: min(100%, 20rem); margin-inline: auto; }
+.has-preferred-store .store-button:not(.store-alternate) strong { font-size: 1.25rem; }
+.store-alternate {
+  justify-self: start;
+  min-height: 44px;
+  padding: .35rem .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--copper);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.closing .store-alternate { justify-self: center; color: var(--gold); }
+.store-alternate:hover { background: transparent; }
+.store-alternate small, .store-alternate .store-arrow { display: none; }

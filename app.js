@@ -251,3 +251,22 @@ resetButton.addEventListener('click', resetQuiz);
 document.querySelector('#year').textContent = new Date().getFullYear();
 applyLanguage(savedLanguage() || 'pa', false);
 prioritizeStore(navigator);
+
+const previewTrack = document.querySelector('#app-previews');
+const previewDots = [...document.querySelectorAll('.preview-dots a')];
+
+previewDots.forEach((dot, index) => {
+  dot.addEventListener('click', event => {
+    event.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    previewTrack.scrollTo({ left: index * previewTrack.clientWidth, behavior: reduceMotion ? 'instant' : 'smooth' });
+  });
+});
+
+previewTrack.addEventListener('scroll', () => {
+  const index = Math.round(previewTrack.scrollLeft / previewTrack.clientWidth);
+  previewDots.forEach((dot, position) => {
+    if (position === index) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+}, { passive: true });

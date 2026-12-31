@@ -10,7 +10,7 @@ Run `python3 -m http.server 8080` from the repository root and open `http://loca
 
 - `index.html` contains Punjabi and English website copy and links to the App Store and Google Play. Both links work without JavaScript.
 - `app.js` handles language selection, the local quiz, and store-click analytics. The quiz draws on the app’s learner content, including `lsn_ceremonies_01_overview`, `lsn_global_01_singapore_gurdwaras` and `lsn_bgnl_03_vaaran_and_kabitt`. The website defaults to Punjabi and remembers a visitor's explicit language choice.
-- The WebP screens under `assets/images/screenshots/` come from the public iPhone 1.0.4 App Store listing. They are resized from its Learn, Gurbani and Quiz screenshots. The Punjabi Learn screen comes from the app repository’s iPhone 1.0.4 (8) release checkpoint. Store release details and availability can vary by country.
+- The WebP screens under `assets/images/screenshots/` come from the public iPhone 1.0.4 App Store listing. They are resized from its Learn, Gurbani, Lesson and Quiz screenshots. The Punjabi Learn screen comes from the app repository’s iPhone 1.0.4 (8) release checkpoint. Store release details and availability can vary by country.
 - `config.js` holds the Google Analytics measurement ID. `analytics.js` disables ad personalization and Google Signals. Custom `web_` events report language, quiz progress and store clicks without contact details or individual quiz answers.
 - The prelaunch interest form retired when both stores became available. Historical signup records and backend handling are outside this website.
 

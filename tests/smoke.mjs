@@ -19,7 +19,7 @@ for (const store of [playStore, appStore]) {
   assert.equal(html.split(store).length - 1, 2, 'hero and closing section must link to the official listing');
 }
 assert.doesNotMatch(html + app, /coming soon|not yet available|registration-form|language-gate/i);
-for (const file of ['gurbani.webp', 'learn.webp', 'learn-pa.webp', 'quiz.webp']) {
+for (const file of ['gurbani.webp', 'learn.webp', 'learn-pa.webp', 'lesson.webp', 'quiz.webp']) {
   assert.ok(statSync(join(root, 'assets/images/screenshots', file)).size < 80_000, 'optimized app screen must stay below 80KB');
 }
 assert.match(html, /contact@brainforgegames\.com/);

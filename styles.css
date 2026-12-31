@@ -98,7 +98,7 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
 }
 .store-button:hover { background: #503025; }
 .store-button small { display: block; color: #fbd5b0; font-size: .76rem; }
-.store-button strong { font-size: 1rem; }
+.store-button strong { font-size: 1rem; white-space: nowrap; }
 .store-arrow { color: var(--gold); font-size: 1.15rem; }
 .trust-note { margin-top: .8rem; font-size: .86rem; color: var(--muted); }
 .try-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .4rem; color: var(--copper); font-weight: 700; text-underline-offset: .25em; }
@@ -221,6 +221,8 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
   .brand { gap: .4rem; }
   .languages button { padding-inline: .52rem; }
   .hero-art { padding-inline: 9%; }
+  .store-button { padding-inline: .64rem; }
+  .store-arrow { font-size: .95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

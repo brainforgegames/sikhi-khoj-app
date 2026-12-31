@@ -294,9 +294,11 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
     grid-template-areas: "copy" "art" "download";
     grid-template-rows: auto;
     row-gap: .85rem;
-    padding-block: 1.05rem 1.5rem;
+    padding-block: 1.05rem .15rem;
   }
   .hero-copy { text-align: center; }
+  .hero .try-link { margin-top: 1.2rem; }
+  .sakhi-section { padding-top: .2rem; }
   h1, html[lang="en"] h1 { font-size: clamp(1.7rem, 7.5vw, 3rem); }
   .hero-note { margin-top: .3rem; }
   .hero-previews { width: min(100%, 31rem); justify-self: center; }

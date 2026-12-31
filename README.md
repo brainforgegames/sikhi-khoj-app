@@ -15,3 +15,5 @@ Run `python3 -m http.server 8080` from the repository root and open `http://loca
 - The prelaunch interest form retired when both stores became available. Historical signup records and backend handling are outside this website.
 
 Version the CSS and script URLs in `index.html` when changing those files. Verify the published URL after a release because a local preview does not confirm GitHub Pages deployment.
+
+The homepage’s Bhai Kanhaiya Ji preview is adapted from `sakhi_bhai_kanhaiya_water` in the app’s `Content/source/daily-cards.json`. The expandable story uses native HTML and works without JavaScript.

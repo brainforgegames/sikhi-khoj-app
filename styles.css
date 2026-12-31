@@ -132,11 +132,56 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
 .phone-front { transform: translate(-.45rem, -.1rem) rotate(6deg); }
 .hero-art figcaption { grid-column: 1 / -1; position: relative; color: #fff1df; text-align: center; font-size: .76rem; margin-top: .45rem; }
 
-.language-band { background: #eddac2; }
-.language-band .wrap { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 1.45rem; row-gap: .35rem; padding-block: .95rem; }
-.language-band p { font-size: .92rem; color: var(--muted); }
-.language-band ul { display: flex; gap: .65rem; align-items: center; padding: 0; margin: 0; list-style: none; font-weight: 700; }
-.language-band li + li::before { content: "·"; margin-right: .65rem; color: var(--copper); }
+.app-languages { margin-top: .15rem; color: var(--muted); font-size: .86rem; }
+.sakhi-section { padding-top: 1rem; }
+.sakhi-card {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #153735;
+  color: var(--light);
+}
+.sakhi-water {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #619087, #254f4b 59%, #173935);
+}
+.sakhi-water::before, .sakhi-water::after {
+  content: "";
+  position: absolute;
+  width: min(86%, 21rem);
+  aspect-ratio: 1;
+  border: 1px solid #e7f8e34a;
+  border-radius: 50%;
+}
+.sakhi-water::after { width: min(64%, 15rem); }
+.sakhi-water i {
+  width: clamp(4rem, 11vw, 8rem);
+  aspect-ratio: 1;
+  transform: rotate(-45deg);
+  border-radius: 65% 2% 65% 65%;
+  background: linear-gradient(130deg, #b5d7c2, #467f73);
+  box-shadow: inset 0 0 0 1px #d2e9d9, 0 15px 50px #0f302b;
+}
+.sakhi-copy { padding: clamp(1.15rem, 4vw, 3.4rem); }
+.sakhi-copy h2 { margin-block: .45rem .8rem; font-size: clamp(1.75rem, 3.7vw, 3.1rem); }
+.sakhi-label { color: #c8e3ce; font-size: .9rem; font-weight: 700; }
+.sakhi-story summary {
+  width: fit-content;
+  min-height: 44px;
+  margin-top: .55rem;
+  padding-block: .55rem;
+  cursor: pointer;
+  color: #ffdcad;
+  font-weight: 700;
+}
+.sakhi-story p { max-width: 58ch; margin-bottom: .6rem; }
+.sakhi-story a { display: inline-flex; align-items: center; min-height: 44px; color: #ffdcad; text-underline-offset: .25em; }
+.sakhi-card :focus-visible { outline-color: #ffdcad; }
 
 h2 { font-size: clamp(2.2rem, 4.45vw, 4rem); letter-spacing: -.025em; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.65rem; }
@@ -210,6 +255,8 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
   .hero-art { width: min(100%, 31rem); justify-self: center; padding-inline: 11%; }
   .hero .store-actions, .closing .store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .store-button { min-width: 0; gap: .35rem; }
+  .sakhi-card { grid-template-columns: minmax(0, 1fr); }
+  .sakhi-water { min-height: 8rem; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(88px, 33%); }
   .feature-picture { align-self: end; margin: 0; height: 9rem; }

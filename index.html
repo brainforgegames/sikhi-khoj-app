@@ -14,7 +14,7 @@
   <title>ਸਿੱਖੀ ਖੋਜ | Sikhi Khoj</title>
   <link rel="icon" href="assets/icons/icon-64.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=2026-12-31-7">
+  <link rel="stylesheet" href="styles.css?v=2026-12-31-8">
   <script defer src="config.js?v=2026-12-31"></script>
   <script defer src="analytics.js?v=2026-12-31"></script>
   <script defer src="app.js?v=2026-12-31-7"></script>
@@ -39,20 +39,14 @@
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="greeting" lang="pa">ਜੀ ਆਇਆਂ ਨੂੰ</p>
-        <h1 id="hero-title">
-          <span data-pa="ਸਿੱਖੀ ਨੂੰ ਜਾਣੋ।" data-en="Get to know Sikhi.">ਸਿੱਖੀ ਨੂੰ ਜਾਣੋ।</span>
-          <em data-pa="ਇੱਕ ਪਾਠ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।" data-en="Start with one lesson.">ਇੱਕ ਪਾਠ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।</em>
-        </h1>
-        <p class="hero-note" data-pa="ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਰੋਜ਼ ਇੱਕ ਸਾਖੀ ਪੜ੍ਹੋ ਤੇ ਛੋਟੇ ਪਾਠਾਂ ਅਤੇ ਕੁਇਜ਼ਾਂ ਨਾਲ ਸਿੱਖੋ।" data-en="Read Gurbani offline. Discover a new Sakhi each day and learn through short lessons and quizzes.">ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਰੋਜ਼ ਇੱਕ ਸਾਖੀ ਪੜ੍ਹੋ ਤੇ ਛੋਟੇ ਪਾਠਾਂ ਅਤੇ ਕੁਇਜ਼ਾਂ ਨਾਲ ਸਿੱਖੋ।</p>
-        <div class="app-language-panel">
-          <p id="app-language-label" data-pa="ਐਪ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ" data-en="Available in the app">ਐਪ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ</p>
-          <ul class="app-languages" aria-labelledby="app-language-label">
-            <li lang="pa"><span>ਪੰਜਾਬੀ</span></li>
-            <li lang="en"><span>English</span></li>
-            <li lang="hi"><span>हिन्दी</span></li>
-          </ul>
-        </div>
+        <h1 id="hero-title" data-pa="ਸਿੱਖੀ ਸਿੱਖੋ। ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ।" data-en="Learn Sikhi. Read Gurbani.">ਸਿੱਖੀ ਸਿੱਖੋ। ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ।</h1>
+        <p class="hero-note" data-pa="ਰੋਜ਼ ਦੀ ਸਾਖੀ, ਛੋਟੇ ਪਾਠ ਤੇ ਕੁਇਜ਼।" data-en="Daily Sakhis, short lessons and quizzes.">ਰੋਜ਼ ਦੀ ਸਾਖੀ, ਛੋਟੇ ਪਾਠ ਤੇ ਕੁਇਜ਼।</p>
+      </div>
+      <figure class="hero-art">
+        <div class="phone phone-back"><img src="assets/images/screenshots/gurbani.webp" width="460" height="998" alt="ਗੁਰਬਾਣੀ ਦੀ ਸੂਚੀ" data-alt-pa="ਗੁਰਬਾਣੀ ਦੀ ਸੂਚੀ" data-alt-en="Gurbani library in Gurmukhi"></div>
+        <div class="phone phone-front"><img src="assets/images/screenshots/learn.webp" width="540" height="1172" fetchpriority="high" alt="ਰੋਜ਼ ਦੀ ਸਾਖੀ ਅਤੇ ਸਿੱਖਣ ਦੇ ਵਿਸ਼ੇ" data-alt-pa="ਰੋਜ਼ ਦੀ ਸਾਖੀ ਅਤੇ ਸਿੱਖਣ ਦੇ ਵਿਸ਼ੇ" data-alt-en="Learn screen with the Sakhi of the day and lesson topics"></div>
+      </figure>
+      <div class="hero-download">
         <div class="store-actions" id="download">
           <a class="store-button" lang="en" data-store="ios" data-placement="hero" href="https://apps.apple.com/app/sikhi-khoj/id6823027592">
             <span><small>iPhone</small><strong>App Store</strong></span><span class="store-arrow" aria-hidden="true">↗</span>
@@ -61,13 +55,16 @@
             <span><small>Android</small><strong>Google Play</strong></span><span class="store-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
+        <div class="app-language-panel">
+          <p id="app-language-label" data-pa="ਐਪ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ" data-en="Available in the app">ਐਪ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ</p>
+          <ul class="app-languages" aria-labelledby="app-language-label">
+            <li lang="pa"><span>ਪੰਜਾਬੀ</span></li>
+            <li lang="en"><span>English</span></li>
+            <li lang="hi"><span>हिन्दी</span></li>
+          </ul>
+        </div>
         <a class="try-link" href="#sakhi"><span data-pa="ਇੱਕ ਸਾਖੀ ਪੜ੍ਹੋ" data-en="Read a short Sakhi">ਇੱਕ ਸਾਖੀ ਪੜ੍ਹੋ</span> <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="hero-art">
-        <div class="phone phone-back"><img src="assets/images/screenshots/gurbani.webp" width="460" height="998" alt="ਗੁਰਬਾਣੀ ਦੀ ਸੂਚੀ" data-alt-pa="ਗੁਰਬਾਣੀ ਦੀ ਸੂਚੀ" data-alt-en="Gurbani library in Gurmukhi"></div>
-        <div class="phone phone-front"><img src="assets/images/screenshots/learn.webp" width="540" height="1172" fetchpriority="high" alt="ਰੋਜ਼ ਦੀ ਸਾਖੀ ਅਤੇ ਸਿੱਖਣ ਦੇ ਵਿਸ਼ੇ" data-alt-pa="ਰੋਜ਼ ਦੀ ਸਾਖੀ ਅਤੇ ਸਿੱਖਣ ਦੇ ਵਿਸ਼ੇ" data-alt-en="Learn screen with the Sakhi of the day and lesson topics"></div>
-        <figcaption data-pa="ਸਿੱਖੀ ਖੋਜ ਐਪ ਦੀ ਝਲਕ" data-en="Inside the Sikhi Khoj app">ਸਿੱਖੀ ਖੋਜ ਐਪ ਦੀ ਝਲਕ</figcaption>
-      </figure>
     </section>
 
     <section class="sakhi-section wrap" id="sakhi" aria-labelledby="sakhi-title">

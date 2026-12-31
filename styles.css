@@ -68,18 +68,18 @@ nav { display: flex; align-items: center; gap: clamp(.7rem, 3vw, 2.5rem); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-areas: "copy art" "download art";
+  grid-template-rows: 1fr 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.3rem;
   padding-block: clamp(2rem, 5vw, 4.75rem);
 }
-.greeting { display: flex; align-items: center; gap: .65rem; color: var(--copper); font-size: 1rem; font-weight: 700; }
-.greeting::before { content: ""; width: 1.9rem; height: 1px; background: currentColor; }
-h1 { margin-top: .85rem; font-size: clamp(2.9rem, 5.2vw, 5.25rem); letter-spacing: -.035em; }
-h1 span, h1 em { display: block; }
-h1 em { margin-top: .1em; font-style: normal; color: var(--copper); }
+.hero-copy { grid-area: copy; align-self: end; }
+.hero-download { grid-area: download; align-self: start; }
+h1 { color: var(--copper); font-size: clamp(2.9rem, 5.2vw, 5.25rem); letter-spacing: -.035em; }
 html[lang="en"] :is(h1, h2) { font-family: Georgia, serif; font-weight: 700; }
 html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
-.hero-note { margin-block: 1.2rem 1.55rem; max-width: 37ch; font-size: clamp(1.05rem, 1.7vw, 1.28rem); color: var(--muted); }
+.hero-note { margin-top: .5rem; font-size: clamp(1rem, 1.7vw, 1.28rem); color: var(--muted); }
 .store-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .store-button {
   min-height: 63px;
@@ -106,7 +106,8 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
 .hero-art {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr auto;
+  grid-area: art;
+  align-self: center;
   align-items: end;
   position: relative;
   isolation: isolate;
@@ -114,7 +115,7 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
   min-width: 0;
   gap: .7rem;
   border-radius: 48% 48% 18px 18px / 35% 35% 18px 18px;
-  padding: clamp(1.8rem, 4vw, 3.1rem) clamp(1rem, 4vw, 3rem) .75rem;
+  padding: clamp(1.8rem, 4vw, 3.1rem) clamp(1rem, 4vw, 3rem) 1.35rem;
   background: radial-gradient(ellipse at 50% 18%, #b16a36, transparent 70%), #322323;
   border: 1px solid #b07a56;
   box-shadow: 0 22px 68px #04081199;
@@ -131,9 +132,8 @@ html[lang="en"] h1 { font-size: clamp(2.55rem, 4.75vw, 4.7rem); }
 .phone img { width: 100%; height: auto; }
 .phone-back { width: 93%; justify-self: end; transform: translate(.35rem, -.3rem) rotate(-7deg); }
 .phone-front { transform: translate(-.45rem, -.1rem) rotate(6deg); }
-.hero-art figcaption { grid-column: 1 / -1; position: relative; color: #fff1df; text-align: center; font-size: .76rem; margin-top: .45rem; }
 
-.app-language-panel { margin-bottom: .65rem; }
+.app-language-panel { margin-top: 1rem; }
 .app-language-panel, .hero .store-actions { width: min(100%, 20rem); }
 .hero .store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hero .store-button { min-width: 0; gap: .35rem; }
@@ -257,10 +257,35 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
   .site-header { min-height: 4.3rem; }
   .brand img { width: 40px; height: 40px; }
   .nav-link { display: none; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
-  h1, html[lang="en"] h1 { font-size: clamp(2rem, 9vw, 3.8rem); }
-  .hero-note { margin-block: .8rem 1rem; }
-  .hero-art { width: min(100%, 31rem); justify-self: center; padding-inline: 11%; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "art" "download";
+    grid-template-rows: auto;
+    row-gap: .85rem;
+    padding-block: 1.05rem 1.5rem;
+  }
+  .hero-copy { text-align: center; }
+  h1, html[lang="en"] h1 { font-size: clamp(1.7rem, 7.5vw, 3rem); }
+  .hero-note { margin-top: .3rem; }
+  .hero-art {
+    width: min(100%, 31rem);
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: clamp(13rem, 63vw, 17rem);
+    border-radius: 32px 32px 14px 14px;
+    padding: .8rem 0 0;
+  }
+  .hero-art::before { background-position: center 42%; }
+  .phone-back { display: none; }
+  .phone-front {
+    width: clamp(9.5rem, 47vw, 12.5rem);
+    transform: none;
+    border: 3px solid #a58064;
+  }
+  .hero-download { width: min(100%, 31rem); justify-self: center; }
+  .app-language-panel, .hero .store-actions { width: 100%; }
   .closing .store-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .store-button { min-width: 0; gap: .35rem; }
   .sakhi-card { grid-template-columns: minmax(0, 1fr); }
@@ -275,7 +300,6 @@ footer a { display: inline-grid; min-height: 44px; align-items: center; text-und
 @media (max-width: 360px) {
   .brand { gap: .4rem; }
   .languages button { padding-inline: .52rem; }
-  .hero-art { padding-inline: 9%; }
   .store-button { padding-inline: .64rem; }
   .store-arrow { font-size: .95rem; }
 }

@@ -67,6 +67,11 @@ function prioritizeStore(device) {
     group.prepend(primary);
     group.classList.add('has-preferred-store');
   });
+  const storeUrl = document.querySelector(`#download [data-store="${store}"]`).href;
+  document.querySelectorAll('[data-preferred-store-link]').forEach(link => {
+    link.href = storeUrl;
+    link.dataset.store = store;
+  });
 }
 
 const LANGUAGE_KEY = 'sikhi-khoj-language';

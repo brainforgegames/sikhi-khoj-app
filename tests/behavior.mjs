@@ -23,6 +23,7 @@ function fixture(device = { userAgent: 'Desktop' }) {
     const states = new Set();
     return {
       store,
+      href: `https://store.example/${store}`,
       states,
       classList: { add: name => states.add(name) },
       querySelector: part => node(`${store}:${part}`)
@@ -35,15 +36,25 @@ function fixture(device = { userAgent: 'Desktop' }) {
       : selector.includes(`"${store}"`)),
     prepend: link => { storeGroup.primary = link.store; }
   };
+  const sakhiLink = { href: '#download', dataset: {} };
   const context = {
-    document: { querySelector: node, querySelectorAll: selector => selector === '.store-actions' ? [storeGroup] : [], addEventListener() {}, documentElement: new Element() },
+    document: {
+      querySelector: selector => selector.startsWith('#download ') ? stores.find(({ store }) => selector.includes(`"${store}"`)) : node(selector),
+      querySelectorAll: selector => {
+        if (selector === '.store-actions') return [storeGroup];
+        if (selector === '[data-preferred-store-link]') return [sakhiLink];
+        return [];
+      },
+      addEventListener() {},
+      documentElement: new Element()
+    },
     window: { SIKHI_KHOJ_ANALYTICS: { event: (...args) => events.push(args) } },
     navigator: device,
     localStorage: { getItem: () => 'en', setItem() {} }
   };
   const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   runInNewContext(source, context);
-  return { node, options, events, stores, storeGroup, run: code => runInNewContext(code, context) };
+  return { node, options, events, stores, storeGroup, sakhiLink, run: code => runInNewContext(code, context) };
 }
 const f = fixture();
 const answer = index => f.run(`chooseAnswer({currentTarget: {dataset: {option: '${index}'}}})`);
@@ -78,9 +89,12 @@ assert.equal(f.run("preferredStore({userAgent: 'Mozilla/5.0', userAgentData: {pl
 assert.equal(f.run("preferredStore({userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 5})"), 'ios');
 assert.equal(f.run("preferredStore({userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 0})"), null);
 assert.equal(f.storeGroup.primary, undefined, 'desktop retains both original store links');
+assert.equal(f.sakhiLink.href, '#download');
 for (const [userAgent, store] of [['iPhone', 'ios'], ['Android 16', 'android']]) {
   const phone = fixture({ userAgent });
   assert.equal(phone.storeGroup.primary, store);
+  assert.equal(phone.sakhiLink.href, `https://store.example/${store}`);
+  assert.equal(phone.sakhiLink.dataset.store, store);
   assert.equal(phone.storeGroup.layout, 'has-preferred-store');
   assert.equal(phone.node(`${store}:small`).textContent, 'Get it on');
   assert.ok(phone.stores.find(link => link.store !== store).states.has('store-alternate'));

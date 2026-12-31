@@ -101,6 +101,10 @@ function applyLanguage(language, persist = true) {
   document.querySelectorAll('[data-alt-pa][data-alt-en]').forEach(image => {
     image.alt = image.dataset[activeLanguage === 'pa' ? 'altPa' : 'altEn'];
   });
+  document.querySelectorAll('[data-src-pa][data-src-en]').forEach(image => {
+    const source = image.dataset[activeLanguage === 'pa' ? 'srcPa' : 'srcEn'];
+    if (image.getAttribute('src') !== source) image.setAttribute('src', source);
+  });
   languageChoices.forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.languageChoice === activeLanguage));
   });
